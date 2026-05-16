@@ -1,0 +1,337 @@
+:root {
+  color-scheme: dark;
+  --panel: rgba(7, 12, 20, 0.56);
+  --line: rgba(117, 247, 255, 0.24);
+  --cyan: #58f7ff;
+  --magenta: #ff3cf4;
+  --red: #ff3d2e;
+  --orange: #ff9d24;
+  --pink: #ff5da8;
+  --green: #7dff93;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #02040a;
+}
+
+body {
+  user-select: none;
+}
+
+body::before,
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  content: "";
+  pointer-events: none;
+}
+
+body::before {
+  display: none;
+}
+
+body::after {
+  opacity: 0.28;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: inset 0 0 180px rgba(0, 0, 0, 0.72);
+}
+
+#app::before,
+#app::after {
+  position: fixed;
+  inset: -20%;
+  content: "";
+  pointer-events: none;
+}
+
+#app::before {
+  background: #03050b;
+  animation: ambientShift 18s ease-in-out infinite alternate;
+}
+
+#app::after {
+  opacity: 0.18;
+  background-image: none;
+  box-shadow: inset 0 0 140px rgba(88, 247, 255, 0.08);
+}
+
+#vfx-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.22) contrast(1.09) drop-shadow(0 0 8px rgba(255, 84, 42, 0.18));
+}
+
+.hud,
+.controls,
+.status-line,
+.camera-card {
+  position: fixed;
+  z-index: 4;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow:
+    0 18px 60px rgba(0, 0, 0, 0.34),
+    inset 0 0 32px rgba(88, 247, 255, 0.045);
+  backdrop-filter: blur(18px);
+}
+
+.hud {
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.top-left {
+  top: 18px;
+  left: 18px;
+  width: min(340px, calc(100vw - 36px));
+}
+
+.top-right {
+  top: 18px;
+  right: 18px;
+  width: min(310px, calc(100vw - 36px));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 61, 46, 0.74);
+  border-radius: 50%;
+  background: #ff3d2e;
+  box-shadow: 0 0 26px rgba(255, 61, 46, 0.46);
+}
+
+.brand strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.brand small,
+.meter-grid span,
+.gesture-row p,
+.camera-bar,
+.status-line {
+  color: rgba(229, 248, 255, 0.68);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.meter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.meter-grid div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(117, 247, 255, 0.15);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.meter-grid b {
+  display: block;
+  margin-top: 4px;
+  color: white;
+  font-size: 18px;
+}
+
+.gesture-row {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  border-bottom: 1px solid rgba(117, 247, 255, 0.1);
+}
+
+.gesture-row:last-child {
+  border-bottom: 0;
+}
+
+.gesture-row span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(229, 248, 255, 0.28);
+}
+
+.gesture-row.active span {
+  background: var(--green);
+  box-shadow: 0 0 18px var(--green);
+}
+
+.gesture-row p {
+  margin: 0;
+}
+
+.gesture-row b {
+  color: white;
+  font-size: 12px;
+}
+
+.controls {
+  left: 50%;
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  transform: translateX(-50%);
+}
+
+.glass-button {
+  min-width: 82px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid rgba(117, 247, 255, 0.22);
+  border-radius: 6px;
+  color: white;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.glass-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(117, 247, 255, 0.64);
+  box-shadow: 0 0 24px rgba(88, 247, 255, 0.18);
+}
+
+.glass-button.primary {
+  border-color: rgba(255, 61, 46, 0.62);
+  background: rgba(255, 61, 46, 0.16);
+}
+
+.camera-card {
+  right: 18px;
+  bottom: 82px;
+  width: min(270px, calc(100vw - 36px));
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.camera-card.dragging {
+  cursor: grabbing;
+}
+
+.camera-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.camera-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 14px var(--red);
+}
+
+#webcam,
+#debug-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+#debug-canvas {
+  z-index: 2;
+}
+
+.status-line {
+  left: 18px;
+  bottom: 18px;
+  max-width: min(470px, calc(100vw - 36px));
+  padding: 11px 13px;
+  border-radius: 8px;
+  letter-spacing: 0;
+}
+
+@keyframes ambientShift {
+  from {
+    transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 1%, 0) rotate(2deg) scale(1.04);
+  }
+}
+
+@media (max-width: 720px) {
+  .top-left {
+    top: 12px;
+    left: 12px;
+  }
+
+  .top-right {
+    top: auto;
+    right: 12px;
+    bottom: 148px;
+    width: min(260px, calc(100vw - 24px));
+  }
+
+  .camera-card {
+    right: 12px;
+    bottom: 72px;
+    width: 176px;
+  }
+
+  .controls {
+    right: 12px;
+    left: auto;
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    transform: none;
+  }
+
+  .status-line {
+    left: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+}

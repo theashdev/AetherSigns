@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Shrine Gesture VFX</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="vfx-canvas" aria-label="Gesture visual effects stage"></canvas>
+
+      <section class="hud top-left">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>NEON SHRINE</strong>
+            <small>gesture vfx engine</small>
+          </div>
+        </div>
+        <div class="meter-grid">
+          <div>
+            <span>FPS</span>
+            <b id="fps-value">--</b>
+          </div>
+          <div>
+            <span>TRACK</span>
+            <b id="confidence-value">0%</b>
+          </div>
+          <div>
+            <span>HANDS</span>
+            <b id="hands-value">0</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="hud top-right">
+        <div class="gesture-row active" data-gesture="torii">
+          <span></span>
+          <p>Two-hand gate</p>
+          <b id="torii-score">0%</b>
+        </div>
+        <div class="gesture-row" data-gesture="circle">
+          <span></span>
+          <p>Finger circle</p>
+          <b id="circle-score">0%</b>
+        </div>
+        <div class="gesture-row" data-gesture="heart">
+          <span></span>
+          <p>Heart spell</p>
+          <b id="heart-score">0%</b>
+        </div>
+      </section>
+
+      <section class="controls">
+        <button id="debug-toggle" class="glass-button" type="button" aria-pressed="true">
+          Debug
+        </button>
+        <button id="sound-toggle" class="glass-button" type="button" aria-pressed="true">
+          Sound
+        </button>
+        <button id="camera-toggle" class="glass-button primary" type="button">
+          Start Camera
+        </button>
+      </section>
+
+      <aside id="camera-card" class="camera-card" aria-label="Draggable camera preview">
+        <div class="camera-bar">
+          <span>LIVE TRACKING</span>
+          <i></i>
+        </div>
+        <video id="webcam" playsinline muted></video>
+        <canvas id="debug-canvas"></canvas>
+      </aside>
+
+      <div id="status-line" class="status-line">Camera idle. Start when ready.</div>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
